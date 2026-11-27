@@ -48,6 +48,8 @@ export async function sendPushNotification(
   deviceToken: string,
   title: string,
   body: string,
+  /** Bildirimle birlikte giden ek alanlar (ör. dokununca açılacak ekran). */
+  data: Record<string, string> = {},
 ): Promise<void> {
   const bundleId = process.env.APNS_BUNDLE_ID ?? "com.mertkerimi.ExpenseTrackerApp";
   const host = process.env.APNS_HOST ?? "https://api.push.apple.com";
@@ -87,6 +89,7 @@ export async function sendPushNotification(
 
       req.end(
         JSON.stringify({
+          ...data,
           aps: {
             alert: { title, body },
             sound: "default",

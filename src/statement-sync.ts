@@ -61,7 +61,7 @@ async function notify(userId: string, title: string, body: string): Promise<void
     const tokens = await getDeviceTokens(userId);
     await Promise.all(
       tokens.map((token) =>
-        sendPushNotification(token, title, body).catch((err) =>
+        sendPushNotification(token, title, body, { screen: "statement-review" }).catch((err) =>
           console.warn(`Push gönderilemedi (${token.slice(0, 8)}…):`, err.message ?? err),
         ),
       ),
@@ -156,6 +156,8 @@ async function processStatementEmail(email: StatementEmail, userId: string, auto
       if (autoApply) {
         await applyFix(userId, fix);
         status = "applied";
+        // Uygulamadaki geçmişte "otomatik düzeltildi" diye gösterilsin.
+        details.autoApplied = true;
         applied++;
       }
     }
